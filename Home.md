@@ -3,54 +3,23 @@
 ## Goal of this project
 Coding for fun !
 
-## Program example using Nodable :
+## How to use ?
 
-`#include <iostream>
-#include "Node.h"
+- Open a terminal
+- goto Nodable folder
+- compile with "g++ *.cpp"
+- run with "./a.out"
 
-using namespace std;
-using namespace Nodable;
+## What can I do with the application ?
+You can use Nodable like a simple command line interpreter.
+Few examples :
 
-int main(int n, const char** args){
+If you type **`20 + 30`** the result will be **`50`**
 
-	cout << " -- Nodable v0.1 - by Berdal84 - 2017 --" << endl;
+If you type **`a = 10 + 30`** the result will be **`30`** because it is the value of a. Then if you type **`a + 10`** the result will be **`40`**
 
-	// Create a context
-	auto ctx    = new Node_Context("Global");
 
-	// Create a simple graph that represent an addition named MyAddition
-	{
-		auto 		a 		= new Node_Integer(10);
-		auto 		b 		= new Node_Integer(9);
-		auto 		c 		= new Node_Integer();
-		auto 		add 	= new Node_Add(a, b, c);
-		Node_Tag* 	tag 	= new Node_Tag(ctx, "MyAddition", add);
-	}
 
-	// Try to find the node MyAddition and evaluate its value.
-	auto node = ctx->find("MyAddition");
-	if (node != nullptr)
-		((Node_Add*)node->getValue())->evaluate();
 
-	return 0;
-}
-`
-## Result
-
- -- Nodable v0.1 - by Berdal84 - 2017 --
-
-New Node_Integer : 10
-
-New Node_Integer : 9
-
-New Node_Integer : 0
-
-New Node_Tag : MyAddition
-
-Searching node with name 'MyAddition' in context named 'Global' : found.
-
-Node_Add:evaluate(): 10 + 9 = 19
-
-Node_Integer 0 becomes 19
 
 
